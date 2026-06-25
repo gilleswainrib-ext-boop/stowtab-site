@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Tab Suspender (2026): No Tracking, No Host Access — Stowtab</title>
+  <meta name="description" content="A private tab suspender that frees memory without reading your pages or phoning home. Stowtab uses Chrome's native suspend, requests 3 permissions, no host access, and makes zero network calls. See how a privacy-first tab suspender should be built — and how to verify one.">
+  <meta property="og:title" content="Private tab suspender — no tracking, no host access">
+  <meta property="og:description" content="A tab suspender that frees memory shouldn't read your pages or phone home. Stowtab: native suspend, 3 permissions, no host access, zero network calls. MIT, verifiable.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://stowtab.surge.sh/tab-suspender-privacy.html">
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Private Tab Suspender (2026): No Tracking, No Host Access",
+    "description": "What makes a tab suspender private, how to verify one, and an honest comparison of Stowtab, Auto Tab Discard, The Great Suspender, and Chrome Memory Saver on permissions, host access, and network calls.",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-06-21",
+    "author": { "@type": "Organization", "name": "Stowtab" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stowtab",
+      "logo": { "@type": "ImageObject", "url": "https://stowtab.surge.sh/icons/icon-128.png" }
+    },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://stowtab.surge.sh/tab-suspender-privacy.html" },
+    "about": [
+      { "@type": "Thing", "name": "Tab suspender" },
+      { "@type": "Thing", "name": "Browser privacy" },
+      { "@type": "Thing", "name": "Chrome extension permissions" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="icons/icon-48.png" alt="" width="28" height="28"><span>Stowtab</span></a>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#privacy">Privacy</a>
+      <a href="alternatives.html">Compare</a>
+      <a class="btn btn-sm" href="index.html#get">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="article">
+      <p class="eyebrow">Privacy guide · Updated June 2026</p>
+      <h1>A private tab suspender: no tracking, no host access</h1>
+      <p class="article-lede">Suspending a tab to free memory is a purely local action. So a tab suspender that reads your pages, asks for broad permissions, or makes network calls is doing — and risking — far more than the job needs. This page explains what "private" actually means for a tab suspender, how to verify it yourself, and which tools clear the bar.</p>
+
+      <p class="article-meta">Disclosure: we make Stowtab, and it's on the list below. We built it specifically to be the boring, verifiable, privacy-first option — so don't take our word for it; use the verification steps to check any tool here, including ours.</p>
+
+      <h2>What makes a tab suspender "private"</h2>
+      <p>It's not a marketing word — it comes down to four concrete properties you can check:</p>
+      <ul class="article-list">
+        <li><strong>No host permissions.</strong> A suspender needs the <code>tabs</code> API to discard a tab. It does <em>not</em> need access to the content of the pages themselves (<code>&lt;all_urls&gt;</code>). If a memory tool asks to "read and change all your data on all websites," that's the single biggest red flag.</li>
+        <li><strong>No network calls.</strong> There is no legitimate reason for a tab suspender to talk to a server. Zero outbound requests is the bar. This is exactly the line The Great Suspender crossed when a 2021 update started executing code from a remote server (<a href="https://9to5google.com/2021/02/04/the-great-suspender-extension-has-been-removed-from-chrome-web-store-for-containing-malware/" rel="nofollow noopener" target="_blank">9to5Google covered the removal</a>).</li>
+        <li><strong>No account, no cloud.</strong> Your sessions and settings should live in local storage on your machine, not on someone else's server. No account means no list to leak and no profile to build.</li>
+        <li><strong>Native suspend, not page injection.</strong> Chrome's built-in <code>chrome.tabs.discard()</code> suspends a tab and reloads it on demand. A tool using it needs less access than one that swaps in its own replacement page.</li>
+      </ul>
+
+      <h2>How to verify any tab suspender yourself</h2>
+      <p>You don't have to trust a privacy claim — you can test it in a couple of minutes:</p>
+      <ul class="article-list">
+        <li><strong>Read the permissions before installing.</strong> Chrome shows them at install time, and you can re-check them on the extension's details page. Look for the absence of host/site access.</li>
+        <li><strong>Watch the Network tab.</strong> Open DevTools, suspend and restore a few tabs, and confirm the extension makes no outbound requests. A private suspender stays silent.</li>
+        <li><strong>Read the source or the changelog.</strong> Open source is best — the malicious Great Suspender code shipped to the store but never to its public GitHub, which is exactly why visibility matters.</li>
+      </ul>
+
+      <h2>Private tab suspenders, compared honestly</h2>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Permissions</th>
+              <th scope="col">Host access</th>
+              <th scope="col">Network calls</th>
+              <th scope="col">Open source</th>
+              <th scope="col">Price</th>
+              <th scope="col">Suspend / sessions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Chrome Memory Saver</th>
+              <td>Built in</td>
+              <td>N/A</td>
+              <td>No</td>
+              <td>Part of Chrome</td>
+              <td>Free</td>
+              <td>Native discard · no sessions</td>
+            </tr>
+            <tr>
+              <th scope="row">Auto Tab Discard</th>
+              <td>Modest</td>
+              <td>Some</td>
+              <td>No</td>
+              <td>Yes</td>
+              <td>Free</td>
+              <td>Native suspend ✓ · limited sessions</td>
+            </tr>
+            <tr>
+              <th scope="row">The Great Suspender <span class="tag tag-warn">removed</span></th>
+              <td>Broad</td>
+              <td>Yes</td>
+              <td class="muted-cell">Yes (in the malicious build)</td>
+              <td>Originally yes; abandoned</td>
+              <td>Free</td>
+              <td>Suspend ✓ · sessions ✓</td>
+            </tr>
+            <tr class="cmp-us">
+              <th scope="row">Stowtab</th>
+              <td>3 (tabs, tabGroups, storage)</td>
+              <td>None</td>
+              <td>None (structurally)</td>
+              <td>Yes (MIT)</td>
+              <td>Free · $19 one-time Pro</td>
+              <td>Native suspend ✓ · sessions ✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="article-meta">Permission footprints can change between versions — verify the build you install using the steps above. Competitors are described fairly; Auto Tab Discard in particular is a good, auditable tool.</p>
+
+      <h3>Chrome's native Memory Saver</h3>
+      <p>The most private option is the one you don't install: Chrome now discards inactive tabs on its own to free RAM, with nothing extra to trust. If memory is your <em>only</em> concern, turn it on first. It won't group, dedupe, save named sessions, or fuzzy-search — so it's a complement to a real manager, not a replacement.</p>
+
+      <h3>Auto Tab Discard</h3>
+      <p>A well-regarded open-source suspender built on the native discard mechanism. It clears the privacy bar well and you can audit its code. It's focused on suspend-and-restore, so if you also want grouping, dedupe, and richer sessions you'll be combining it with other tools.</p>
+
+      <h3>The Great Suspender — the cautionary tale</h3>
+      <p>Worth naming because it's the reason this page exists: a beloved suspender, sold to an undisclosed owner, that shipped a malicious update executing remote code and got force-removed from Chrome in 2021. It's the case study for why "no host access, no network calls" isn't paranoia — it's the design that would have made that attack impossible. Don't reinstall old copies.</p>
+
+      <h3>Stowtab <span class="tag tag-us">our product</span></h3>
+      <p>Stowtab is built to be the boring, verifiable answer. It suspends memory-hog tabs with Chrome's native <code>chrome.tabs.discard()</code> — no injected page — and also groups by domain, dedupes, saves named sessions, and fuzzy-searches every open tab, in one extension.</p>
+      <p>On the privacy properties above it clears all four: exactly three permissions (<code>tabs</code>, <code>tabGroups</code>, <code>storage</code>), <strong>no host permissions</strong>, <strong>zero network calls</strong>, and no account — sessions live in <code>chrome.storage.local</code>. Because it declares no host access, it's structurally incapable of reading your pages or contacting a server, and because it's MIT-licensed and source-available, you can confirm every one of those claims yourself instead of trusting them. Core features are free; a one-time $19 Pro license (no subscription) removes the limits.</p>
+      <p><strong>Honest status note:</strong> the one-click Chrome Web Store listing is in review — Stowtab is <em>not</em> on the store yet. You can load it from source today in about 30 seconds (which also lets you audit it before you trust it), and the waitlist gets the one-click install link the day it's live.</p>
+
+      <h2>The honest bottom line</h2>
+      <p>If you only need memory relief and want zero new trust, turn on <strong>Chrome Memory Saver</strong>. If you want a minimal, auditable, open-source suspender, <strong>Auto Tab Discard</strong> is a strong pick. And if you want a private tab suspender that also groups, dedupes, and saves sessions — with no host access, no network calls, and source you can read — that's what we built <strong>Stowtab</strong> to be. Whichever you choose, verify it; that's the whole point.</p>
+
+      <div class="article-cta">
+        <h2>Get the verifiable one</h2>
+        <p>Stowtab's one-click Chrome Web Store version is in final review. Join the waitlist for the install link the day it's live — one email, no list-selling.</p>
+        <form id="waitlist" class="waitlist">
+          <input type="email" name="email" required placeholder="you@example.com" aria-label="Email">
+          <button class="btn" type="submit">Notify me at launch</button>
+        </form>
+        <p id="formMsg" class="micro" role="status"></p>
+        <p class="micro">Prefer to use it now? <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-tabsuspender" rel="noopener" target="_blank">Load it from source on GitHub →</a> — open-source, MIT. 3 permissions, no host access.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><span>Stowtab</span></div>
+    <p class="tagline">The tab manager that never phones home.</p>
+    <nav class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="alternatives.html">Great Suspender alternatives</a>
+      <a href="great-suspender-alternative.html">Great Suspender replacement</a>
+      <a href="onetab-alternative.html">OneTab alternative</a>
+      <a href="toby-alternative.html">Toby alternative</a>
+      <a href="chrome-tab-manager-no-permissions.html">No-permissions tab manager</a>
+      <a href="is-my-chrome-extension-spying.html">Is my extension spying?</a>
+      <a href="for-creators.html">For creators</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-tabsuspender" rel="noopener" target="_blank">Source (MIT)</a>
+    </nav>
+    <p class="legal">© 2026 Stowtab. Stowtab is not affiliated with or endorsed by Google. Chrome is a trademark of Google LLC. Other product names are trademarks of their respective owners and are used here for honest comparison only.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneTab Alternative (2026): Open-Source, Private, Local-First — Stowtab</title>
+  <meta name="description" content="Want a OneTab alternative that's open source and private? Stowtab is a local-first tab manager that groups, dedupes, suspends, and saves sessions — 3 permissions, no host access, no network calls, MIT-licensed. Honest comparison of OneTab vs Stowtab vs Toby vs The Great Suspender.">
+  <meta property="og:title" content="OneTab alternative — open-source, local-first, private">
+  <meta property="og:description" content="OneTab is great at stashing tabs, but it's closed-source. Stowtab is the open, local-first alternative: group, dedupe, suspend, sessions. 3 permissions, no network calls. MIT.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://stowtab.surge.sh/onetab-alternative.html">
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "OneTab Alternative (2026): Open-Source, Private, Local-First",
+    "description": "An honest comparison of OneTab alternatives — Stowtab, Toby, and The Great Suspender — on permissions, host access, network calls, open source, price, and features.",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-06-21",
+    "author": { "@type": "Organization", "name": "Stowtab" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stowtab",
+      "logo": { "@type": "ImageObject", "url": "https://stowtab.surge.sh/icons/icon-128.png" }
+    },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://stowtab.surge.sh/onetab-alternative.html" },
+    "about": [
+      { "@type": "Thing", "name": "OneTab" },
+      { "@type": "Thing", "name": "Chrome tab manager" },
+      { "@type": "Thing", "name": "Open-source browser extension" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="icons/icon-48.png" alt="" width="28" height="28"><span>Stowtab</span></a>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#privacy">Privacy</a>
+      <a href="alternatives.html">Compare</a>
+      <a class="btn btn-sm" href="index.html#get">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="article">
+      <p class="eyebrow">Comparison · Updated June 2026</p>
+      <h1>OneTab alternative: open-source, local-first, private</h1>
+      <p class="article-lede">OneTab is a genuinely good tool — millions of people use it to collapse a wall of tabs into a single list and reclaim memory. If you're looking for an alternative, it's usually for one of two honest reasons: you want it to do <em>more</em> than stash-and-restore, or you want something open source you can actually audit. This page is for both.</p>
+
+      <p class="article-meta">Up front: Stowtab is our own product, and it's the alternative we're recommending. We've laid out where OneTab is still the better choice and put the comparison in a table so you can judge for yourself — and OneTab is a fine, trustworthy tool, not a villain.</p>
+
+      <h2>Why people look for a OneTab alternative</h2>
+      <p>OneTab nails one specific job: one click sends all your open tabs into a single list and frees the memory they were using. It's local (your list stays on your machine) and it's been reliable for years. People go looking for an alternative when they hit its edges:</p>
+      <ul class="article-list">
+        <li><strong>It's stash-and-restore, not live tab management.</strong> OneTab closes your tabs into a list. It doesn't group them by domain, dedupe them, suspend-and-keep them live, or fuzzy-search across what's open right now.</li>
+        <li><strong>It's closed-source.</strong> OneTab is a trustworthy, well-behaved extension — but you can't read its code. After the Great Suspender saga (a beloved tab tool that was sold and shipped malware in a silent update), a lot of people now specifically want a tab tool whose "it stays on your machine" claim they can <em>verify</em>.</li>
+        <li><strong>You want one tool, not a stack.</strong> If you pair OneTab with a separate suspender, a separate grouper, and a separate session saver, that's four extensions — and four supply-chain risks — to do one person's tab management.</li>
+      </ul>
+      <p>None of that makes OneTab bad. It makes it <em>narrow</em>. The right alternative depends on which edge you hit.</p>
+
+      <h2>OneTab vs the alternatives, compared honestly</h2>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Permissions</th>
+              <th scope="col">Host access</th>
+              <th scope="col">Network calls</th>
+              <th scope="col">Open source</th>
+              <th scope="col">Price</th>
+              <th scope="col">Suspend / sessions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">OneTab</th>
+              <td>Modest</td>
+              <td>Limited</td>
+              <td>No</td>
+              <td>No (closed)</td>
+              <td>Free</td>
+              <td>Stash-to-list · no live suspend</td>
+            </tr>
+            <tr>
+              <th scope="row">Toby</th>
+              <td>Modest–broad</td>
+              <td>Some</td>
+              <td>Yes (optional account sync)</td>
+              <td>No (closed)</td>
+              <td>Free · paid tiers</td>
+              <td>Visual collections · cloud sync</td>
+            </tr>
+            <tr>
+              <th scope="row">The Great Suspender <span class="tag tag-warn">removed</span></th>
+              <td>Broad</td>
+              <td>Yes</td>
+              <td class="muted-cell">Yes (in the malicious build)</td>
+              <td>Originally yes; abandoned</td>
+              <td>Free</td>
+              <td>Suspend ✓ · sessions ✓</td>
+            </tr>
+            <tr class="cmp-us">
+              <th scope="row">Stowtab</th>
+              <td>3 (tabs, tabGroups, storage)</td>
+              <td>None</td>
+              <td>None (structurally)</td>
+              <td>Yes (MIT)</td>
+              <td>Free · $19 one-time Pro</td>
+              <td>Native suspend ✓ · sessions ✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="article-meta">Behavior varies by version — check the listing you install. Descriptions are kept fair: Toby's cloud sync is a real feature for the people who want it, not a knock.</p>
+
+      <h3>OneTab — still the best at its one job</h3>
+      <p>If all you want is "I have 60 tabs, make them go away but keep them recoverable," OneTab is hard to beat and we won't pretend otherwise. It's free, fast, local, and battle-tested. Keep it if stash-and-restore is the whole job.</p>
+
+      <h3>Toby</h3>
+      <p>Toby is a more visual, collection-based tab manager aimed at people who want pretty, organized boards of saved tabs and cross-device sync. That sync is powered by an account and their servers, which is great if you want your collections on every device — and the opposite of what you want if your priority is "my tabs never leave my machine." Different trust model, real audience.</p>
+
+      <h3>The Great Suspender</h3>
+      <p>Often mentioned in the same breath as OneTab, but no longer a safe option: it was sold to an undisclosed owner and a 2021 update executed code from a remote server, so Google removed it from the store and force-disabled it (<a href="https://9to5google.com/2021/02/04/the-great-suspender-extension-has-been-removed-from-chrome-web-store-for-containing-malware/" rel="nofollow noopener" target="_blank">9to5Google's write-up</a>). Don't reinstall old copies. If you want that suspend behavior back safely, the community fork "The Marvellous Suspender" or a native suspender is the way.</p>
+
+      <h3>Stowtab <span class="tag tag-us">our product</span></h3>
+      <p>Stowtab is the open, local-first alternative for when you've outgrown stash-and-restore or you just want to read the code. In one extension it groups tabs by domain, closes duplicates, suspends memory hogs with Chrome's native <code>chrome.tabs.discard()</code>, saves named sessions, and fuzzy-searches every open tab — so it replaces a OneTab-plus-three-add-ons stack with a single tool.</p>
+      <p>The reason it belongs on a privacy-minded shortlist: it requests exactly three permissions — <code>tabs</code>, <code>tabGroups</code>, and <code>storage</code> — with <strong>no host permissions</strong>, so it can't read your pages or make a network request. Sessions live in <code>chrome.storage.local</code>; there's no account and no cloud. And because it's MIT-licensed and source-available, the "stays on your machine" claim is verifiable, not just stated. Core features are free; a one-time $19 Pro license (no subscription) lifts the limits.</p>
+      <p><strong>Honest status note:</strong> the one-click Chrome Web Store listing is still in review — Stowtab is <em>not</em> on the store yet. You can load it from source today in about 30 seconds, and the waitlist gets the one-click install link the moment it's live.</p>
+
+      <h2>The honest bottom line</h2>
+      <p>Keep <strong>OneTab</strong> if you only need a fast, trustworthy stash button. Choose <strong>Toby</strong> if you specifically want visual collections synced across devices and you're fine with an account. Avoid the old <strong>Great Suspender</strong>. And if you want an open-source, local-first tool that does grouping, dedupe, native suspend, and sessions without host access or network calls, that's <strong>Stowtab</strong>.</p>
+
+      <div class="article-cta">
+        <h2>Try the open, local-first one</h2>
+        <p>Stowtab's one-click Chrome Web Store version is in final review. Join the waitlist for the install link the day it's live — one email, no list-selling.</p>
+        <form id="waitlist" class="waitlist">
+          <input type="email" name="email" required placeholder="you@example.com" aria-label="Email">
+          <button class="btn" type="submit">Notify me at launch</button>
+        </form>
+        <p id="formMsg" class="micro" role="status"></p>
+        <p class="micro">Prefer to use it now? <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-onetab" rel="noopener" target="_blank">Load it from source on GitHub →</a> — open-source, MIT. 3 permissions, no host access.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><span>Stowtab</span></div>
+    <p class="tagline">The tab manager that never phones home.</p>
+    <nav class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="alternatives.html">Great Suspender alternatives</a>
+      <a href="great-suspender-alternative.html">Great Suspender replacement</a>
+      <a href="tab-suspender-privacy.html">Private tab suspender</a>
+      <a href="toby-alternative.html">Toby alternative</a>
+      <a href="chrome-tab-manager-no-permissions.html">No-permissions tab manager</a>
+      <a href="is-my-chrome-extension-spying.html">Is my extension spying?</a>
+      <a href="for-creators.html">For creators</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-onetab" rel="noopener" target="_blank">Source (MIT)</a>
+    </nav>
+    <p class="legal">© 2026 Stowtab. Stowtab is not affiliated with or endorsed by Google. Chrome is a trademark of Google LLC. Other product names are trademarks of their respective owners and are used here for honest comparison only.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

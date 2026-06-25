@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Great Suspender Alternative (2026): A Safe, Private Replacement — Stowtab</title>
+  <meta name="description" content="Looking for a Great Suspender alternative after it was sold and turned malicious? Stowtab is a local-first replacement that suspends tabs with Chrome's native API, requests 3 permissions, no host access, and never phones home. Honest comparison with The Marvellous Suspender, OneTab, and Auto Tab Discard.">
+  <meta property="og:title" content="The Great Suspender alternative — a safe, private replacement">
+  <meta property="og:description" content="The Great Suspender was sold and turned malicious in 2021. Stowtab is the trust-first replacement: native suspend, 3 permissions, no host access, no network calls. MIT.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://stowtab.surge.sh/great-suspender-alternative.html">
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "The Great Suspender Alternative (2026): A Safe, Private Replacement",
+    "description": "Why people are replacing The Great Suspender, and how to pick a safe alternative — compared with The Marvellous Suspender, OneTab, and Auto Tab Discard on permissions, host access, network calls, and source.",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-06-21",
+    "author": { "@type": "Organization", "name": "Stowtab" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stowtab",
+      "logo": { "@type": "ImageObject", "url": "https://stowtab.surge.sh/icons/icon-128.png" }
+    },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://stowtab.surge.sh/great-suspender-alternative.html" },
+    "about": [
+      { "@type": "Thing", "name": "The Great Suspender" },
+      { "@type": "Thing", "name": "The Marvellous Suspender" },
+      { "@type": "Thing", "name": "Chrome tab suspender" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="icons/icon-48.png" alt="" width="28" height="28"><span>Stowtab</span></a>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#privacy">Privacy</a>
+      <a href="alternatives.html">Compare</a>
+      <a class="btn btn-sm" href="index.html#get">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="article">
+      <p class="eyebrow">Replacement guide · Updated June 2026</p>
+      <h1>The Great Suspender alternative: a safe, private replacement</h1>
+      <p class="article-lede">If you came here, you probably already lost your suspended tabs the day Chrome force-disabled The Great Suspender — and you don't want to repeat that mistake. This page is short and practical: what happened, what to look for in a replacement, and an honest comparison of the real options (including ours).</p>
+
+      <p class="article-meta">Full disclosure: Stowtab is our own tab manager, and we built it as a direct answer to this exact problem. We've put it in the comparison alongside the other good options and given you a checklist so you can verify any of them — including ours — instead of taking our word for it.</p>
+
+      <h2>What happened to The Great Suspender</h2>
+      <p>The Great Suspender was a hugely popular extension that suspended inactive tabs to free up memory. In 2020 its development changed hands and it was sold to an undisclosed new owner. A later update (shipped to the Chrome Web Store but not to the public GitHub repo) added code that executed instructions from a remote server, which was used for tracking and ad fraud. On February 4, 2021, Google removed it from the Chrome Web Store and force-disabled it for the millions of people who had it installed — and many of them lost their suspended tabs in the process (<a href="https://9to5google.com/2021/02/04/the-great-suspender-extension-has-been-removed-from-chrome-web-store-for-containing-malware/" rel="nofollow noopener" target="_blank">9to5Google has a clear write-up</a>).</p>
+      <p>The community forked the last clean version into <strong>The Marvellous Suspender</strong>, which restored a safe build. That's a reasonable choice if you want the exact old behavior back. But the deeper lesson is worth internalizing before you install anything:</p>
+      <blockquote>Nobody installs malware on purpose. People install a genuinely useful tool, then keep trusting it through every silent auto-update. The risk isn't today's code — it's the permissions you grant forever, and what a future owner could do with them.</blockquote>
+
+      <h2>What to look for in a replacement</h2>
+      <p>Run any candidate — The Marvellous Suspender, the options below, or Stowtab — through this checklist. It answers "is it safe?" better than any star rating:</p>
+      <ul class="article-list">
+        <li><strong>Minimal permissions.</strong> A suspender needs to manage tabs. It does <em>not</em> need to read and change the content of every page you visit. Be wary of broad host permissions (<code>&lt;all_urls&gt;</code>) on a tool that just frees memory.</li>
+        <li><strong>No network calls.</strong> Suspending a tab is a local operation. There's no legitimate reason for it to contact a server — exactly the door that the bad Great Suspender update walked through. You can confirm silence in the browser's Network tab.</li>
+        <li><strong>Native suspend, not page injection.</strong> Chrome has a built-in mechanism (<code>chrome.tabs.discard()</code>) to discard a tab and reload it on demand. Tools that inject their own replacement page are doing more, and need more, than the job requires.</li>
+        <li><strong>Open source, or at least an open changelog.</strong> Visibility is your only real defense against a malicious future update — note that the bad Great Suspender code shipped to the store but <em>not</em> to GitHub.</li>
+        <li><strong>Manifest V3.</strong> MV3 restricts the remote-code-execution pattern that turned The Great Suspender malicious.</li>
+      </ul>
+
+      <h2>The replacements, compared honestly</h2>
+      <p>Each of these does a real job. They differ most in how much access they ask for and where your data lives.</p>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Permissions</th>
+              <th scope="col">Host access</th>
+              <th scope="col">Network calls</th>
+              <th scope="col">Open source</th>
+              <th scope="col">Price</th>
+              <th scope="col">Suspend / sessions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">The Great Suspender <span class="tag tag-warn">removed</span></th>
+              <td>Broad</td>
+              <td>Yes</td>
+              <td class="muted-cell">Yes (in the malicious build)</td>
+              <td>Originally yes; abandoned</td>
+              <td>Free</td>
+              <td>Suspend ✓ · sessions ✓</td>
+            </tr>
+            <tr>
+              <th scope="row">The Marvellous Suspender</th>
+              <td>Broad (inherited)</td>
+              <td>Yes</td>
+              <td>No (community-audited fork)</td>
+              <td>Yes</td>
+              <td>Free</td>
+              <td>Suspend ✓ · sessions ✓</td>
+            </tr>
+            <tr>
+              <th scope="row">OneTab</th>
+              <td>Modest</td>
+              <td>Limited</td>
+              <td>No</td>
+              <td>No (closed)</td>
+              <td>Free</td>
+              <td>Stash-to-list · no live suspend</td>
+            </tr>
+            <tr>
+              <th scope="row">Auto Tab Discard</th>
+              <td>Modest</td>
+              <td>Some</td>
+              <td>No</td>
+              <td>Yes</td>
+              <td>Free</td>
+              <td>Native suspend ✓ · limited sessions</td>
+            </tr>
+            <tr class="cmp-us">
+              <th scope="row">Stowtab</th>
+              <td>3 (tabs, tabGroups, storage)</td>
+              <td>None</td>
+              <td>None (structurally)</td>
+              <td>Yes (MIT)</td>
+              <td>Free · $19 one-time Pro</td>
+              <td>Native suspend ✓ · sessions ✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="article-meta">Competitor rows describe each tool's typical, documented behavior; permission footprints can vary by version, so check the listing you actually install. We've kept the descriptions fair — OneTab and Auto Tab Discard are good, trustworthy tools, just built for narrower jobs.</p>
+
+      <h3>The Marvellous Suspender</h3>
+      <p>The straightest "give me the old thing back, safely" answer: a community fork of the last clean Great Suspender, open source and audited by the people who maintain it. If you specifically want the original suspend-page behavior and you trust the fork's maintainers, it's a fair pick. It does inherit the original's broader permission model, so run the checklist on the version you install.</p>
+
+      <h3>OneTab</h3>
+      <p>Free, local, and beloved for one job: collapse a wall of tabs into a single list to free memory, then restore them later. It's not a live suspender (it closes tabs into a list rather than discarding-and-keeping them), and it doesn't group, dedupe, or fuzzy-search. If "nuke and stash everything" is all you want, it's a solid, trustworthy choice.</p>
+
+      <h3>Auto Tab Discard</h3>
+      <p>An open-source suspender that uses the browser's native discard mechanism instead of injecting its own page — a clean approach. Good for pure suspend-and-restore, and being open source means you can audit the actual code. It's narrower than an all-in-one tool, so if you also want grouping, dedupe, and rich sessions you'll be stacking extensions.</p>
+
+      <h3>Stowtab <span class="tag tag-us">our product</span></h3>
+      <p>We built Stowtab as the trust-first answer to this whole saga, so weigh that bias. It suspends memory-hog tabs using Chrome's native <code>chrome.tabs.discard()</code> — no injected page — and folds grouping by domain, named sessions, one-click duplicate cleanup, and fuzzy search across every open tab into one extension, so you replace the old stack without stacking new supply-chain risks.</p>
+      <p>The part that matters for this page: Stowtab requests exactly three permissions — <code>tabs</code>, <code>tabGroups</code>, and <code>storage</code> — and <strong>no host permissions at all</strong>, so it's structurally incapable of reading your pages or making a network request. That's the exact door the malicious Great Suspender update used, and Stowtab doesn't have it. The source is available under the MIT license, so "never phones home" is something you can verify rather than trust. Core features are free; there's a one-time $19 Pro license (no subscription) for power users.</p>
+      <p><strong>An honest status note:</strong> the one-click Chrome Web Store listing is in review right now — it is <em>not</em> on the store yet, so don't expect a store link. You can load Stowtab from source today in about 30 seconds, and the waitlist gets the one-click install link the day it goes live.</p>
+
+      <h2>The honest bottom line</h2>
+      <p>If you want the original behavior back with minimal fuss, <strong>The Marvellous Suspender</strong> is the closest safe match. If you just want fewer tabs on demand, <strong>OneTab</strong> is hard to beat. If you want a minimal, auditable, native suspender, <strong>Auto Tab Discard</strong> is a good open-source pick. And if you want one local-first tool that suspends, groups, dedupes, and saves sessions — with no host access and no network calls, specifically so this never happens again — that's the gap we built <strong>Stowtab</strong> to fill. Whatever you pick, run the checklist.</p>
+
+      <div class="article-cta">
+        <h2>Get the trust-first replacement</h2>
+        <p>Stowtab's one-click Chrome Web Store version is in final review. Join the waitlist and we'll send the install link the day it's live — one email, no list-selling.</p>
+        <form id="waitlist" class="waitlist">
+          <input type="email" name="email" required placeholder="you@example.com" aria-label="Email">
+          <button class="btn" type="submit">Notify me at launch</button>
+        </form>
+        <p id="formMsg" class="micro" role="status"></p>
+        <p class="micro">Prefer to use it now? <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-greatsuspender" rel="noopener" target="_blank">Load it from source on GitHub →</a> — open-source, MIT. 3 permissions, no host access.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><span>Stowtab</span></div>
+    <p class="tagline">The tab manager that never phones home.</p>
+    <nav class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="alternatives.html">Great Suspender alternatives</a>
+      <a href="onetab-alternative.html">OneTab alternative</a>
+      <a href="tab-suspender-privacy.html">Private tab suspender</a>
+      <a href="toby-alternative.html">Toby alternative</a>
+      <a href="chrome-tab-manager-no-permissions.html">No-permissions tab manager</a>
+      <a href="is-my-chrome-extension-spying.html">Is my extension spying?</a>
+      <a href="for-creators.html">For creators</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-greatsuspender" rel="noopener" target="_blank">Source (MIT)</a>
+    </nav>
+    <p class="legal">© 2026 Stowtab. Stowtab is not affiliated with or endorsed by Google. Chrome is a trademark of Google LLC. Other product names are trademarks of their respective owners and are used here for honest comparison only.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

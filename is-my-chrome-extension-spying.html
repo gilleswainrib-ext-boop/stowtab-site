@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Tell If a Chrome Extension Is Spying on You (2026 Guide) — Stowtab</title>
+  <meta name="description" content="A practical guide to checking whether a Chrome extension is tracking you: read its permissions, check site access in chrome://extensions, watch the Network tab in DevTools, and read the source. Five-minute checks anyone can do, with a worked example.">
+  <meta property="og:title" content="How to tell if a Chrome extension is spying on you">
+  <meta property="og:description" content="Read the permissions, check site access, watch the Network tab, read the source. A practical 5-minute guide to spotting a Chrome extension that tracks you — with a worked example.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://stowtab.surge.sh/is-my-chrome-extension-spying.html">
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Tell If a Chrome Extension Is Spying on You (2026 Guide)",
+    "description": "A practical, vendor-neutral guide to checking whether a Chrome extension tracks you — reading permissions, checking site access, watching the Network tab, and reading the source — with a worked example.",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-06-21",
+    "author": { "@type": "Organization", "name": "Stowtab" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stowtab",
+      "logo": { "@type": "ImageObject", "url": "https://stowtab.surge.sh/icons/icon-128.png" }
+    },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://stowtab.surge.sh/is-my-chrome-extension-spying.html" },
+    "about": [
+      { "@type": "Thing", "name": "Chrome extension privacy" },
+      { "@type": "Thing", "name": "Browser security" },
+      { "@type": "Thing", "name": "Extension permissions" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="icons/icon-48.png" alt="" width="28" height="28"><span>Stowtab</span></a>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#privacy">Privacy</a>
+      <a href="alternatives.html">Compare</a>
+      <a class="btn btn-sm" href="index.html#get">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="article">
+      <p class="eyebrow">Guide · Updated June 2026</p>
+      <h1>How to tell if a Chrome extension is spying on you</h1>
+      <p class="article-lede">Extensions are powerful — some can read every page you open, every form you fill, every keystroke. Most are honest, but a few have been caught harvesting browsing data, and some "good" ones turned bad after being sold. The good news: you don't have to guess. You can check, in about five minutes, without any special tools. Here's exactly how.</p>
+
+      <p class="article-meta">A note on who wrote this: we make Stowtab, a tab manager built to pass these checks, and we use it as the worked example at the end. But every check below is vendor-neutral — run it on any extension, including ours, including ones we'd never mention.</p>
+
+      <h2>First, what "spying" actually requires</h2>
+      <p>For an extension to track you, it generally needs two capabilities: <strong>access to read your data</strong> (the content of pages, your tabs, your history) and <strong>a way to send it somewhere</strong> (a network connection to a server). If you can establish that an extension lacks one or both, the risk drops dramatically. That's what these checks look for.</p>
+      <p>It's not hypothetical. The Great Suspender — installed by millions to save memory — was sold to an undisclosed owner, and a 2021 update began executing code from a remote server to track users and commit ad fraud, which got it pulled from the Chrome Web Store (<a href="https://9to5google.com/2021/02/04/the-great-suspender-extension-has-been-removed-from-chrome-web-store-for-containing-malware/" rel="nofollow noopener" target="_blank">9to5Google's report</a>). Nobody installed malware on purpose; they trusted a useful tool through a silent update. The checks below are how you stop trusting by default.</p>
+
+      <h2>Check 1 — Read the permissions before you install</h2>
+      <p>When you click "Add to Chrome," the dialog summarizes what the extension can do. The phrase to watch for is <strong>"Read and change all your data on all websites"</strong> (or a specific site). That's <em>host access</em>, and it means the extension can see and modify the content of the pages you visit. Some tools legitimately need it (password managers, ad blockers). Many don't. Ask: does this tool's job actually require reading my pages? A tab manager, a theme, a calculator — these generally shouldn't.</p>
+
+      <h2>Check 2 — Inspect site access in chrome://extensions</h2>
+      <p>Already installed something? Go to <code>chrome://extensions</code>, find it, and click <strong>Details</strong>. Two fields matter:</p>
+      <ul class="article-list">
+        <li><strong>Permissions</strong> — the capabilities it holds (tabs, storage, etc.).</li>
+        <li><strong>Site access</strong> — whether it can run on "On all sites," "On specific sites," or "On click." If a simple utility is set to run on all sites, that's worth questioning. You can often restrict it to "on click" right there.</li>
+      </ul>
+      <p>An extension that shows <em>no</em> site access can't read your page content at all — a strong signal in its favor.</p>
+
+      <h2>Check 3 — Watch the Network tab while it works</h2>
+      <p>This is the one that catches a tool phoning home. You can watch an extension's own network activity:</p>
+      <ul class="article-list">
+        <li>Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, and on the extension click <strong>"service worker"</strong> (or "background page") to open its DevTools.</li>
+        <li>Go to the <strong>Network</strong> tab in that window, then use the extension normally.</li>
+        <li>Watch what it requests. A tool that does a local job (managing tabs, applying a theme) should be silent or only load its own bundled files. Repeated calls to unfamiliar servers — especially while you browse — are a red flag worth investigating.</li>
+      </ul>
+      <p>For page-level behavior, you can also open DevTools on a normal tab and watch for requests an extension injects. The principle is the same: a local tool has no reason to send your data out.</p>
+
+      <h2>Check 4 — Prefer open source, and read the changelog</h2>
+      <p>Open-source extensions let you (or anyone) read the actual code and confirm the manifest requests only what's claimed. Even without reading code, prefer tools with a public changelog and a visible maintainer. The Great Suspender lesson is precise here: its malicious code shipped to the Chrome Web Store but <em>not</em> to its public GitHub repo — so visibility, and matching what ships to what's published, is a real defense against a bad future update.</p>
+
+      <h2>Check 5 — Watch for ownership changes and over-broad updates</h2>
+      <p>Extensions get sold. A tool that was trustworthy for years can change hands and quietly start asking for more. If an update suddenly requests new permissions — especially host access it never needed — Chrome will usually disable it until you re-approve. Don't rubber-stamp that prompt. Re-run checks 1–3 before granting anything new.</p>
+
+      <h2>A quick reference: green flags vs red flags</h2>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">Signal</th>
+              <th scope="col">Green flag</th>
+              <th scope="col">Red flag</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Host / site access</th>
+              <td>None, or "on click" only</td>
+              <td>"Read and change all your data on all websites" for a simple tool</td>
+            </tr>
+            <tr>
+              <th scope="row">Network activity</th>
+              <td>Silent, or only its own bundled files</td>
+              <td>Frequent calls to unknown servers while you browse</td>
+            </tr>
+            <tr>
+              <th scope="row">Permissions vs job</th>
+              <td>Asks only for what the job needs</td>
+              <td>Asks for far more than the feature requires</td>
+            </tr>
+            <tr>
+              <th scope="row">Source &amp; changelog</th>
+              <td>Open source, public changelog, named maintainer</td>
+              <td>Closed, opaque, recently sold to unknown owner</td>
+            </tr>
+            <tr>
+              <th scope="row">Account / data</th>
+              <td>Works locally, no account required</td>
+              <td>Forces an account and uploads your data to use basic features</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="article-meta">No single signal is proof on its own — weigh them together. A password manager <em>should</em> have host access; a tab manager shouldn't. Context is the point.</p>
+
+      <h2>A worked example: applying the checks to Stowtab</h2>
+      <p>To show what "clean" looks like, here's our own tab manager run through the same checklist — verify it yourself rather than taking our word:</p>
+      <ul class="article-list">
+        <li><strong>Permissions:</strong> exactly three — <code>tabs</code>, <code>tabGroups</code>, <code>storage</code>. Each maps to a feature (managing tabs, grouping, saving sessions).</li>
+        <li><strong>Site access:</strong> none. Stowtab declares <strong>no host permissions</strong>, so <code>chrome://extensions</code> shows no site access — it can't read your page content.</li>
+        <li><strong>Network:</strong> none. With no host permissions there's no way to make a network request, so the Network tab stays empty. It's structurally incapable of phoning home.</li>
+        <li><strong>Source:</strong> open. It's MIT-licensed and source-available, so you can read the manifest and confirm all of the above.</li>
+        <li><strong>Account/data:</strong> none. Sessions live in <code>chrome.storage.local</code> on your machine; there's no account and no cloud.</li>
+      </ul>
+      <p>That's the whole point of how we built it: "never phones home" isn't a promise on a marketing page, it's a property you can check in five minutes with the steps above. Stowtab still does the full job — group by domain, dedupe, suspend memory hogs with Chrome's native discard, save sessions, and fuzzy-search every tab — for free, with a one-time $19 Pro option (no subscription) for power users.</p>
+      <p><strong>Honest status note:</strong> the one-click Chrome Web Store listing is in review — Stowtab is <em>not</em> on the store yet. You can load it from source today in about 30 seconds, which conveniently lets you read the manifest and run every check above before you trust it.</p>
+
+      <h2>The bottom line</h2>
+      <p>You don't need to be a security expert to avoid a spying extension. Read the permissions, check site access, watch the Network tab, prefer open source, and re-check after ownership changes. Five minutes of looking beats any star rating. Run the checklist on everything you install — that's the habit the whole Great Suspender saga should leave you with.</p>
+
+      <div class="article-cta">
+        <h2>See a tab manager that passes every check</h2>
+        <p>Stowtab is built to be verifiable, not just trusted. Its one-click Chrome Web Store version is in final review — join the waitlist for the install link the day it's live. One email, no list-selling.</p>
+        <form id="waitlist" class="waitlist">
+          <input type="email" name="email" required placeholder="you@example.com" aria-label="Email">
+          <button class="btn" type="submit">Notify me at launch</button>
+        </form>
+        <p id="formMsg" class="micro" role="status"></p>
+        <p class="micro">Prefer to verify it now? <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-spying" rel="noopener" target="_blank">Read the source on GitHub →</a> — open-source, MIT. 3 permissions, no host access.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><span>Stowtab</span></div>
+    <p class="tagline">The tab manager that never phones home.</p>
+    <nav class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="alternatives.html">Great Suspender alternatives</a>
+      <a href="onetab-alternative.html">OneTab alternative</a>
+      <a href="toby-alternative.html">Toby alternative</a>
+      <a href="tab-suspender-privacy.html">Private tab suspender</a>
+      <a href="chrome-tab-manager-no-permissions.html">No-permissions tab manager</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-spying" rel="noopener" target="_blank">Source (MIT)</a>
+    </nav>
+    <p class="legal">© 2026 Stowtab. Stowtab is not affiliated with or endorsed by Google. Chrome is a trademark of Google LLC. Other product names are trademarks of their respective owners and are used here for honest comparison only.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

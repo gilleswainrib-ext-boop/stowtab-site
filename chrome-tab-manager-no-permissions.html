@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Chrome Tab Manager With No Scary Permissions (2026) — Stowtab</title>
+  <meta name="description" content="Most tab managers ask to 'read and change all your data on every website.' Stowtab doesn't. It requests just 3 permissions — tabs, tabGroups, storage — with no host access and no network calls, so it can't read your pages or phone home. Here's why a tab manager needs so little, and how to check.">
+  <meta property="og:title" content="A Chrome tab manager with no scary permissions">
+  <meta property="og:description" content="A tab manager doesn't need to read every page you visit. Stowtab uses 3 permissions, no host access, no network calls — and you can verify it. MIT, local-first.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://stowtab.surge.sh/chrome-tab-manager-no-permissions.html">
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "A Chrome Tab Manager With No Scary Permissions (2026)",
+    "description": "Why a tab manager doesn't need broad permissions, what each Chrome permission actually grants, and how Stowtab does the whole job with just tabs, tabGroups, and storage — no host access, no network calls.",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-06-21",
+    "author": { "@type": "Organization", "name": "Stowtab" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stowtab",
+      "logo": { "@type": "ImageObject", "url": "https://stowtab.surge.sh/icons/icon-128.png" }
+    },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://stowtab.surge.sh/chrome-tab-manager-no-permissions.html" },
+    "about": [
+      { "@type": "Thing", "name": "Chrome extension permissions" },
+      { "@type": "Thing", "name": "Tab manager" },
+      { "@type": "Thing", "name": "Browser privacy" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="icons/icon-48.png" alt="" width="28" height="28"><span>Stowtab</span></a>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#privacy">Privacy</a>
+      <a href="alternatives.html">Compare</a>
+      <a class="btn btn-sm" href="index.html#get">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="article">
+      <p class="eyebrow">Privacy guide · Updated June 2026</p>
+      <h1>A Chrome tab manager with no scary permissions</h1>
+      <p class="article-lede">You go to install a tab manager and Chrome warns it can "read and change all your data on the websites you visit." For a tool that just tidies tabs, that should give you pause. It turns out a tab manager doesn't need that access at all — and this page explains why, what each permission really grants, and how to find one (like ours) that asks for the bare minimum.</p>
+
+      <p class="article-meta">Disclosure: we make Stowtab, which is built around exactly this idea, so we're biased. But the permission facts below are checkable in Chrome yourself, and we'd rather you verify than trust us.</p>
+
+      <h2>What Chrome's permission warnings actually mean</h2>
+      <p>When you install an extension, Chrome summarizes what it's allowed to do. A few permissions matter most for a tab manager:</p>
+      <ul class="article-list">
+        <li><strong>"Read and change all your data on all websites" (host permissions, e.g. <code>&lt;all_urls&gt;</code>).</strong> This is the big one. It lets an extension read the content of every page you open — text, forms, what you type — and modify it. A tab manager has no need for this. If a tab tool asks for it, ask why.</li>
+        <li><strong><code>tabs</code>.</strong> Lets the extension see and manage your tabs: titles, URLs, and actions like moving, closing, or discarding them. This is the permission a tab manager genuinely needs.</li>
+        <li><strong><code>tabGroups</code>.</strong> Lets it create and manage Chrome's native tab groups — needed if it groups your tabs for you.</li>
+        <li><strong><code>storage</code>.</strong> Lets it save settings and sessions locally on your machine. Local storage, not a cloud account.</li>
+      </ul>
+      <p>The key insight: <strong>managing tabs and reading page content are completely different powers.</strong> The <code>tabs</code> permission already exposes tab titles and URLs, which is all a tab manager needs to do its job. Host access — reading the actual content inside each page — is a separate, much broader grant that a tab manager simply doesn't require.</p>
+
+      <blockquote>A tab manager that asks to read every page you visit is asking for the keys to your whole browsing session to do a job that only needs the tab list. The fix isn't a privacy policy — it's not requesting the permission in the first place.</blockquote>
+
+      <h2>Why "no permissions" is really "minimal, safe permissions"</h2>
+      <p>Strictly speaking, an extension that manages tabs needs <em>some</em> permissions — you can't manage tabs with zero access to tabs. So "no permissions" in practice means: the few narrow ones the job actually requires, and crucially <strong>no host permissions and no network access</strong>. That combination is what makes a tab manager structurally unable to spy on you:</p>
+      <ul class="article-list">
+        <li><strong>No host access</strong> → it can't read or change the content of your pages.</li>
+        <li><strong>No network/host permissions</strong> → it has no way to send your data anywhere, even if it wanted to.</li>
+        <li><strong>Local storage only</strong> → your sessions and settings stay on your machine, with no account to create or leak.</li>
+      </ul>
+      <p>This matters because of how tab tools have gone wrong before. The Great Suspender — a hugely popular tab suspender — was sold to a new owner and a 2021 update started executing code from a remote server for tracking and ad fraud, which got it removed from Chrome (<a href="https://9to5google.com/2021/02/04/the-great-suspender-extension-has-been-removed-from-chrome-web-store-for-containing-malware/" rel="nofollow noopener" target="_blank">9to5Google covered it</a>). An extension that never requested host or network access couldn't have pulled that off. Minimal permissions aren't just tidy — they remove the capability for a whole class of abuse.</p>
+
+      <h2>How to check an extension's permissions yourself</h2>
+      <ul class="article-list">
+        <li><strong>Before installing:</strong> read the permission list Chrome shows in the install dialog. Look for the absence of "read and change all your data on websites."</li>
+        <li><strong>After installing:</strong> go to <code>chrome://extensions</code>, click <em>Details</em>, and review "Permissions" and "Site access." A tab manager doing it right will show no site access.</li>
+        <li><strong>Watch the network:</strong> open DevTools, use the extension, and confirm it makes no outbound requests.</li>
+        <li><strong>Read the source:</strong> open source lets you confirm the manifest requests only what it claims — the strongest check of all.</li>
+      </ul>
+
+      <h2>How Stowtab is built</h2>
+      <p>Stowtab is our answer to this exact problem: a full tab manager that requests only what the job needs.</p>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">Permission</th>
+              <th scope="col">Does Stowtab request it?</th>
+              <th scope="col">Why / why not</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Host access (<code>&lt;all_urls&gt;</code>)</th>
+              <td class="cmp-us"><strong>No</strong></td>
+              <td>It never reads or changes your page content. This is the line it deliberately does not cross.</td>
+            </tr>
+            <tr>
+              <th scope="row">Network / remote code</th>
+              <td class="cmp-us"><strong>No</strong></td>
+              <td>No host permissions means no way to phone home. Manifest V3 also blocks remote code.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>tabs</code></th>
+              <td>Yes</td>
+              <td>Needed to list, move, close, and discard tabs — the core job.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>tabGroups</code></th>
+              <td>Yes</td>
+              <td>Needed to group your tabs by domain using Chrome's native groups.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>storage</code></th>
+              <td>Yes</td>
+              <td>Saves sessions and settings to <code>chrome.storage.local</code> — on your machine, no account.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Three permissions, no host access, no network calls — and because Stowtab is MIT-licensed and source-available, you can open the manifest and confirm exactly that. It still does the full job: group by domain, dedupe, suspend memory hogs with the native discard API, save named sessions, and fuzzy-search every open tab. Core features are free; a one-time $19 Pro license (no subscription) removes the limits. The in-app permissions panel spells out what each one can and can't do, inline.</p>
+      <p><strong>Honest status note:</strong> the one-click Chrome Web Store listing is in review — Stowtab is <em>not</em> on the store yet. You can load it from source today in about 30 seconds (which also lets you read the manifest before you trust it), and the waitlist gets the one-click install link the day it's live.</p>
+
+      <h2>The honest bottom line</h2>
+      <p>A tab manager should ask for the tab list and a place to save sessions — and nothing else. If one wants to read every page you visit, that's a real cost you're paying for convenience, and it's avoidable. Whatever you install, check the site access on its details page first. We built <strong>Stowtab</strong> so that check comes back clean.</p>
+
+      <div class="article-cta">
+        <h2>Get the minimal-permissions one</h2>
+        <p>Stowtab's one-click Chrome Web Store version is in final review. Join the waitlist for the install link the day it's live — one email, no list-selling.</p>
+        <form id="waitlist" class="waitlist">
+          <input type="email" name="email" required placeholder="you@example.com" aria-label="Email">
+          <button class="btn" type="submit">Notify me at launch</button>
+        </form>
+        <p id="formMsg" class="micro" role="status"></p>
+        <p class="micro">Prefer to use it now? <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-noperms" rel="noopener" target="_blank">Load it from source on GitHub →</a> — read the manifest yourself. 3 permissions, no host access.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><span>Stowtab</span></div>
+    <p class="tagline">The tab manager that never phones home.</p>
+    <nav class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="alternatives.html">Great Suspender alternatives</a>
+      <a href="onetab-alternative.html">OneTab alternative</a>
+      <a href="toby-alternative.html">Toby alternative</a>
+      <a href="tab-suspender-privacy.html">Private tab suspender</a>
+      <a href="is-my-chrome-extension-spying.html">Is my extension spying?</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/gilleswainrib-ext-boop/stowtab?ref=seo-noperms" rel="noopener" target="_blank">Source (MIT)</a>
+    </nav>
+    <p class="legal">© 2026 Stowtab. Stowtab is not affiliated with or endorsed by Google. Chrome is a trademark of Google LLC. Other product names are trademarks of their respective owners and are used here for honest comparison only.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
